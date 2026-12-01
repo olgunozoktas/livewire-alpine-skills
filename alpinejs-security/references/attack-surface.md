@@ -1,7 +1,8 @@
 # What a browser can do to an Alpine component
 
-Every item verified in Alpine v3 source. Each carries `file:line`, whether
-Alpine's own docs cover it, and the fix.
+Every item verified in Alpine v3 source (reviewed through **v3.17.5**, audited
+**2026-12-01**). Each carries `file:line`, whether Alpine's own docs cover it,
+and the fix.
 
 **The docs status matters more than the finding.** Alpine's 56 documentation
 pages mention security six times: a CSP page, and one XSS warning on `x-html`
@@ -275,7 +276,10 @@ no destructuring. Anything unrecognised throws.
 
 **Treat it as blast-radius reduction, not a proven sandbox.** Its boundary is a
 blacklist plus a global-identity set, and it caches cleared values in a
-`WeakMap` without re-checking (`parser.js:934-946`). Completeness is unverified.
+`WeakMap` without re-checking (`parser.js:934-946`). Alpine v3.17.5 hardened
+the CSP evaluator against unsafe DOM property access, sandboxed iframe access
+errors, reserved words in `CspParser`, and Unicode escape edge cases. Keep
+upgraded if you rely on `@alpinejs/csp` or Livewire's `'csp_safe' => true`.
 
 **In Livewire, do not install it** — set `'csp_safe' => true`.
 

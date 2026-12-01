@@ -63,6 +63,20 @@ day the source changes, and nothing will flag that day.
 
 ## The other half
 
-This skill is the client side. For the server side of a Livewire app — the
+This skill is the client side (verified through Alpine **v3.17.5**, including CSP build hardening, on **2026-12-01**). For the server side of a Livewire app — the
 snapshot, `#[Locked]`, the persistent-middleware gap — use
 [`livewire-security`](../livewire-security/).
+
+## Products and references
+
+Maintained alongside these production products:
+
+| Logo | Product | What it is |
+|---|---|---|
+| <img src="../assets/logos/seeranks.svg" width="24" height="24" alt="SeeRanks" /> | [**SeeRanks**](https://seeranks.com) | Transparent product discovery and ranking board for developer products (Laravel + Livewire 4). |
+| <img src="../assets/logos/main-app.svg" width="24" height="24" alt="Main App" /> | [**Main App**](https://main.app) | Curated multi-platform application directory (macOS, web, iOS, Windows) on Laravel + Livewire. |
+| <img src="../assets/logos/datavisitors.svg" width="24" height="24" alt="DataVisitors" /> | [**DataVisitors**](https://datavisitors.com) | Privacy-first software analytics for websites, apps, and servers. |
+| <img src="../assets/logos/findutils.svg" width="24" height="24" alt="FindUtils" /> | [**FindUtils**](https://findutils.com) | 460+ free browser tools with local-first processing and no signup. |
+| <img src="../assets/logos/emojifavicons.svg" width="24" height="24" alt="Emoji Favicons" /> | [**Emoji Favicons**](https://emojifavicons.com) | Edge-hosted SVG, PNG, and ICO emoji favicons in one `<link>` tag. |
+
+Companion package: [**olgunozoktas/laravel-page-performance**](https://github.com/olgunozoktas/laravel-page-performance).

@@ -617,6 +617,12 @@ content. Alpine removes the attribute once loaded.
 [x-cloak] { display: none !important; }
 ```
 
+In Alpine v3.17+, `Alpine.morph()` does not re-apply `x-cloak` to already-live
+elements, and `Alpine.deferInit()` keeps `[x-cloak]` active until async subtree
+initialization settles. Also in v3.17+, `x-for` accepts compacted syntax such as
+`(color)in(colors)` produced by HTML minifiers, and `$watch` / `x-modelable`
+clean up watchers cleanly when elements are destroyed.
+
 An alternative that avoids the global style, exploiting `<template>` being
 hidden by default:
 

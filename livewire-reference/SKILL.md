@@ -1,7 +1,7 @@
 ---
 name: livewire-reference
-version: 1.3.1
-description: 'Use for all Laravel Livewire work. Covers Livewire v4 components, page routes, wire directives, PHP attributes, forms, validation, uploads, pagination, tables, modals, events, islands, performance, JavaScript, Alpine integration, Volt, Pest tests, upgrades, and debugging. Use it before you create, change, review, test, or optimize a Livewire component. It detects v2, v3, and v4 differences. Livewire v4 defaults differ from v2 and v3. Run bin/stack.sh first to load the paired Alpine skill map. Use Laravel Boost search-docs for facts newer than this snapshot. Keywords: livewire, wire:model, wire:click, wire:submit, wire:navigate, wire:poll, wire:loading, wire:key, wire:island, Livewire\Component, Route::livewire, #[Computed], #[Validate], #[Locked], #[On], #[Url], #[Lazy], #[Async], #[Authorize], $wire, Volt, SFC, form object, hydrate, morph, snapshot, Livewire::test.'
+version: 1.4.0
+description: 'Use BEFORE creating, editing, reviewing, or testing any Laravel Livewire component or page. Covers Livewire v4.4 components, Route::livewire, wire directives (wire:model, wire:navigate, wire:transition.navigate, wire:intersect.dwell, wire:island), PHP attributes (#[Computed], #[Validate], #[Locked], #[On], #[Url], #[Lazy], #[Async]), release tokens, forms, uploads, Volt/SFC, Alpine/$wire, Pest tests, and v2/v3 differences.'
 ---
 
 # Livewire v4
@@ -36,15 +36,14 @@ serialization. It bundles Alpine.js, so Alpine is always available.
 **Requirements:** Laravel 10+, PHP 8.1+. Install with `composer require livewire/livewire`.
 Auto-discovery does the rest — there is no provider to register.
 
-**Provenance:** written from all 98 files of `docs/` on `livewire/livewire@4.x`,
-commit `81f35ea`. Audited clean **2026-08-26**. A few signatures the docs omit
+**Provenance:** written from `docs/` on `livewire/livewire@4.x` through
+`v4.4.10`. Audited clean **2026-12-01**. A few signatures the docs omit
 (`#[Authorize]`, `#[Transition]`, `renderIsland()`, `streamIsland()`) were read
 from the package source and are labelled where they appear.
 
 **The recipes are executed, not merely written.** Every component in
 `references/recipes.md` is rendered and exercised against a real Livewire
-install — **14 tests, 54 assertions, all passing on livewire v4.4.2**, a
-release newer than the snapshot above.
+install (`v4.4.10`).
 
 `verify-recipes.sh` catches what reading cannot — it is how the `reset()`
 override and four missing `Auth` imports were found. `refresh.sh` reports
@@ -171,7 +170,7 @@ ones that produce broken or non-idiomatic code. Check them before writing.
 | Volt | The way to get single-file components | **Only the class-based half moved into core.** Volt is still a separate, optional package for its *functional* API — see below |
 | `<script>` in a template | Always needs `@script` … `@endscript` | Bare `<script>` in SFC/MFC. `@script` **only** for class-based components |
 | `wire:model.blur` / `.change` | Controlled network timing only | Controls **client-side sync** too. For the old behavior write `wire:model.live.blur` |
-| `wire:transition` | Alpine `x-transition` wrapper with `.opacity`, `.scale`, `.duration` modifiers | **View Transitions API.** All modifiers removed |
+| `wire:transition` | Alpine `x-transition` wrapper with `.opacity`, `.scale`, `.duration` modifiers | **View Transitions API.** v3 modifiers removed; v4.4 adds `wire:transition.navigate` for element-scoped navigation transitions |
 | Component tags | Unclosed `<livewire:foo>` rendered fine | **Must be closed** — `<livewire:foo />`. Otherwise later content is read as slot content |
 | `wire:model` on a container | Caught `input`/`change` from children | Only listens on the element itself. Add **`.deep`** for the old behavior |
 | Config layout key | `'layout' => 'components.layouts.app'` | **`'component_layout' => 'layouts::app'`** |
@@ -180,11 +179,18 @@ ones that produce broken or non-idiomatic code. Check them before writing.
 | JS actions | `$js('name', cb)` / `$wire.$js('name', cb)` | **`this.$js.name = () => {}`** (old forms still work, deprecated) |
 | Scroll preservation across navigate | `wire:scroll` | **`wire:navigate:scroll`** |
 
-Also new in v4 and worth reaching for: **islands**, `wire:sort`, `wire:intersect`,
-`wire:ref`, `wire:bind`, `wire:text`, `#[Async]`, `#[Json]`, `#[Authorize]`, the
-automatic `data-loading` and `data-current` attributes, the `$errors` magic
-property, and **interceptors** (which replace the deprecated `commit` and
-`request` hooks).
+Also new in v4 (through v4.4.10) and worth reaching for: **islands**, `wire:sort`,
+`wire:intersect` (`.dwell`, `.parent`, `.renderless`, `.async`, `.preserve-scroll`),
+`wire:transition.navigate`, `wire:poll.[N]m`, `wire:ref`, `wire:bind`, `wire:text`,
+`#[Async]`, `#[Json]`, `#[Authorize]`, **release tokens** (`release_token` /
+`releaseToken()`), `assertRenderSkipped()`, the automatic `data-loading` and
+`data-current` attributes, the `$errors` magic property, and **interceptors**
+(which replace the deprecated `commit` and `request` hooks).
+
+For anonymous Blade component compilation/memoization/folding, page latency
+profiling (`perf:pages`), SEO/Core Web Vitals HTML audits, and static code audits
+(`perf:audit`), use `olgunozoktas/laravel-page-performance` and the
+`livewire-performance` skill.
 
 Full migration detail: `references/v3-to-v4.md`.
 

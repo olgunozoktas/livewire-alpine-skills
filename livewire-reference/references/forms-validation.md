@@ -300,7 +300,8 @@ Template paths are prefixed with the property name:
 ```
 
 Helpers on a form object: `all()`, `only([...])`, `except([...])`, `validate()`,
-`reset()`, `pull()`.
+`reset()`, `pull()`. In v4.4+, `reset()` leaves uninitialized typed properties
+without default values uninitialized rather than forcing them to `null`.
 
 > Computed properties are **not supported** on `Livewire\Form`.
 
@@ -546,6 +547,13 @@ For third-party upload libraries that need more control than a file input:
     $wire.cancelUpload('photos')
 </script>
 ```
+
+**Client-side image resize/crop before upload:** draw the selected image onto a
+`<canvas>`, convert with `canvas.toBlob(blob => ..., 'image/webp', 0.85)`, wrap
+as `new File([blob], 'avatar.webp', { type: 'image/webp' })`, and pass that
+`File` to `$wire.upload('photo', resizedFile, ...)` instead of binding the raw
+`<input type="file">` with `wire:model`. That shrinks upload bytes and avoids
+PHP memory spikes on phone-camera photos.
 
 ### Uploading straight to S3
 

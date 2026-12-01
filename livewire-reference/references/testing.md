@@ -241,6 +241,7 @@ Note the escaped colon in the selector: `[wire\:model="title"]`.
 | `assertViewHas('postCount', 3)` | With a value |
 | `assertViewHas('posts', fn ($posts) => …)` | With a closure |
 | `assertViewIs('livewire.show-posts')` | Which view rendered |
+| `assertRenderSkipped()` / `assertRenderNotSkipped()` | Whether `#[Renderless]` or `$this->skipRender()` skipped rendering (v4.4+) |
 | `assertJs("alert('…')")` / `assertNoJs()` | Server-evaluated JS |
 | `assertFileDownloaded()` / `assertFileDownloaded($filename)` | Download triggered |
 | `assertNoFileDownloaded()` | No download triggered |

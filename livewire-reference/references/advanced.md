@@ -73,7 +73,7 @@ The `s` key names the **synthesizer** that will rebuild the value.
 }
 ```
 
-### Snapshot checksums
+### Snapshot checksums and release tokens
 
 Every snapshot carries a checksum. On the next request Livewire re-verifies it.
 A mismatch throws `CorruptComponentPayloadException` and the request fails.
@@ -81,6 +81,15 @@ A mismatch throws `CorruptComponentPayloadException` and the request fails.
 This is what stops a user editing the snapshot in DevTools to change a model id
 or inject state. **It does not** stop them changing a property through legitimate
 channels — that is what `#[Locked]` and authorization are for.
+
+**Release tokens (v4.4+):** when a deployment changes a component's properties
+or structure, open browser tabs hold old snapshots. Set `'release_token' => 'b'`
+in `config/livewire.php` (app-wide) or override
+`public static function releaseToken(): string` on one component. Livewire
+embeds the token in `memo.release` and verifies it **before** checking the HMAC
+checksum (`SupportReleaseTokens`), returning HTTP `419` without incrementing
+the checksum failure rate limiter or logging a corrupt-payload error. Customize
+the user prompt with `Livewire.interceptRequest(({ onError }) => ...)`.
 
 ---
 
@@ -164,6 +173,11 @@ Livewire::propertySynthesizer(AddressSynth::class);
 
 Add `get()` and `set()` methods to the synth to support `wire:model` binding into
 the object's own properties (`wire:model="address.city"`).
+
+If your custom synthesizer hydrates from an associative/list array payload,
+implement `Livewire\Mechanisms\HandleComponents\Synthesizers\ArrayShapedSynth`
+(v4.4+): `HandleSynths` rejects non-array client payloads before passing them
+to `hydrate()`.
 
 **`Wireable` is the simpler option** for an app-level class — implement
 `toLivewire()` and `fromLivewire()`. Reach for a Synthesizer when you need to
@@ -345,6 +359,13 @@ Livewire::addPersistentMiddleware([
 > **Middleware arguments are not supported here.** Register
 > `AuthorizeResource::class`, never `AuthorizeResource::class.':admin'`.
 
+In v4.4+, `PersistentMiddleware` also records `memo.origin` and `memo.route`
+(`uri` + `domain`) in the snapshot and aborts `404` if a subsequent update
+arrives from a different origin or route context, returns early HTTP responses
+produced by persistent middleware on updates, and shares models resolved by
+`SubstituteBindings` with `ModelSynth` (`SupportModels::getResolvedModel()`) so
+bound models are not queried twice in one update request.
+
 To apply middleware to **every** Livewire update request, register the update
 route yourself:
 
@@ -500,7 +521,8 @@ Content-Security-Policy: default-src 'self';
 ```
 
 Cost: slightly slower expression parsing, slightly larger bundle. Runtime is
-comparable.
+comparable. In v4.4+, `wire:navigate` verifies the CSP nonce on fetched scripts
+before executing them during SPA navigation.
 
 ---
 

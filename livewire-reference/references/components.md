@@ -565,7 +565,10 @@ Named slots:
 ```
 
 Attributes matching a public property name are consumed as props and excluded from
-`$attributes`. Everything else — `class`, `id`, `data-*` — comes through.
+`$attributes`. Other HTML attributes (`class`, `id`, `data-*`) forward through
+`$attributes`. In v4.4+, only scalar values and `Illuminate\Contracts\Support\Htmlable`
+objects forward into `$attributes`; plain arrays and non-`Htmlable` objects are
+omitted so arbitrary objects are never stringified into HTML attributes.
 
 ### Child-to-parent communication
 
