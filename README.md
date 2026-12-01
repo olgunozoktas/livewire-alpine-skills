@@ -480,14 +480,15 @@ relying on anything version-sensitive in production.
 
 ## Who maintains this
 
-One person. Three products pay for the time, and the first one is why these
-skills exist at all:
+One author maintains these skills alongside five production products:
 
-| | |
-|---|---|
-| [**SeeRanks**](https://seeranks.com) | A paid ranking board for developer products. The Laravel + Livewire 4 application these skills are corrected against, and where the two defects above were found. |
-| [**FindUtils**](https://findutils.com) | Nearly 400 free online tools — converters, formatters, generators, calculators. The work happens in the browser: no account, and files are not uploaded. |
-| [**Emoji Favicons**](https://emojifavicons.com) | Turn any emoji into a favicon, with a documented API. One `<link>` tag and a site has an icon. |
+| Logo | Product | What it is |
+|---|---|---|
+| <img src="assets/logos/seeranks.svg" width="24" height="24" alt="SeeRanks" /> | [**SeeRanks**](https://seeranks.com) | Transparent product discovery and ranking board for developer products (Laravel + Livewire 4) — where the Livewire and security defects above were measured. |
+| <img src="assets/logos/main-app.svg" width="24" height="24" alt="Main App" /> | [**Main App**](https://main.app) | Curated multi-platform application directory (macOS, web, iOS, Windows) built with Laravel + Livewire — where the Blade component optimizer and static/runtime performance rules are proved in production. |
+| <img src="assets/logos/datavisitors.svg" width="24" height="24" alt="DataVisitors" /> | [**DataVisitors**](https://datavisitors.com) | Privacy-first software analytics for websites, apps, and servers — no cookies on visitors by default, tracking sources, behavior, and conversions. |
+| <img src="assets/logos/findutils.svg" width="24" height="24" alt="FindUtils" /> | [**FindUtils**](https://findutils.com) | 460+ free browser tools — converters, formatters, PDF tools, generators, and calculators with no signup and local-first browser processing. |
+| <img src="assets/logos/emojifavicons.svg" width="24" height="24" alt="Emoji Favicons" /> | [**Emoji Favicons**](https://emojifavicons.com) | Turn any of 3,773 Unicode emojis into an edge-hosted SVG, PNG, or ICO favicon with one `<link>` tag and a documented API. |
 
 There is also a companion package for the other half of the problem these skills
 describe: [**laravel-page-performance**](https://github.com/olgunozoktas/laravel-page-performance)

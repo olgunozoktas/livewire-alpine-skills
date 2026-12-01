@@ -301,7 +301,8 @@ and Core Web Vitals defects on every full HTML route) and `php artisan perf:audi
 | **LCP** | Put `fetchpriority="high"` on the 1 hero image; NEVER pair it with `loading="lazy"`; add `defer`/`async`/`type="module"` to `<script src>`; add `crossorigin` to `<link rel="preload" as="font">`; emit HTTP `Link` preload headers via `AddPerformanceHints`. |
 | **CLS** | Set explicit `width` and `height` (or CSS `aspect-ratio`) on every `<img>`; put `[x-cloak] { display: none !important; }` in critical CSS; size `@placeholder` skeletons to the final height. |
 | **INP** | Keep `x-data` concise (`Alpine.data()` instead of large inline objects); apply `content-visibility: auto` + `contain-intrinsic-size` strictly below the fold; split >50 ms JS loops with `scheduler.yield()`. |
-| **Instant navigation** | Use `wire:navigate.hover` + `wire:transition.navigate` inside Livewire SPA pages; add `@perfSpeculationRules` on public multi-page routes (automatically excludes `/logout`, `/admin`, `/livewire-*`, and `[wire\:navigate]`). |
+| **Instant navigation** | Reserve `wire:navigate.hover` for primary navigation and high-intent CTAs; use plain `wire:navigate` (mousedown prefetch) on dense multi-card grids so cursor sweeps do not trigger prefetch storms. Pair with `wire:transition.navigate` inside Livewire SPA pages, and add `@perfSpeculationRules` on public multi-page routes (automatically excludes `/logout`, `/admin`, `/livewire-*`, and `[wire\:navigate]`). |
+| **Dwell telemetry** | Use `wire:intersect.once.half.dwell.2s.renderless.async` on `#[Async] #[Renderless]` actions; apply `RateLimiter::hit()` **before** database lookups so probing non-existent IDs stays throttled, and budget card dwell pings against your update-route throttle. |
 
 ---
 

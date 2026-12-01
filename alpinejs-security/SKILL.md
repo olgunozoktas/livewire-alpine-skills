@@ -1,7 +1,7 @@
 ---
 name: alpinejs-security
 version: 1.4.0
-description: 'Use for Alpine.js security work (verified through Alpine v3.17.5). Covers the two injection seams — the VALUE a directive assigns, and the ATTRIBUTE EXPRESSION itself, which Alpine compiles with new Function. Explains why HTML-escaping a server value into x-data, x-on or x-init does NOT protect it, what x-* means for an HTML sanitiser, CSP build hardening in v3.17.5, and what is user-controlled once state reaches the browser. Use it before you interpolate server data into any x-* attribute, before you use x-html, before you $persist anything, and when reviewing Blade or any server template that renders Alpine. Keywords: alpine security, alpinejs xss, x-data injection, x-html, x-on injection, x-init, new Function, unsafe-eval, CSP build, Alpine.evaluate, MutationObserver, sanitiser, DOMPurify, $persist localStorage, Alpine.store, x-model number, x-bind javascript url, x-teleport, $wire console.'
+description: 'Use before interpolating server data into any x-* attribute, using x-html, calling $persist, or reviewing Blade/HTML templates that render Alpine (verified through v3.17.5). Covers value injection vs attribute-expression injection (new Function), why Blade {{ }} escaping does not stop XSS in x-data/x-on/x-init, @js() safe handoff, HTML sanitisers (DOMPurify), CSP build hardening, javascript: URLs, and client-side state trust.'
 ---
 
 # Alpine.js security

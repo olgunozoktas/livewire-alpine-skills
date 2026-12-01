@@ -100,9 +100,9 @@ trustworthy.
 
 | Check | Result |
 |---|---|
-| `bin/verify-recipes.sh` | **14 tests, 54 assertions** — all pass on livewire v4.4.2 |
-| `bin/review.py --self-test` | **53/53 cases**, covering all 21 rules |
-| `review.py` on the twelve recipes | **0 findings** |
+| `bin/verify-recipes.sh` | **14 tests, 54 assertions** — all pass on Livewire v4.4 |
+| `bin/review.py --self-test` | **68/68 cases**, covering all rules (including `@foreach` key scoping and v4.4 checks) |
+| `review.py` on the extracted recipes | **0 findings** |
 | `review.py` on deliberately v3-style code | **9 errors** |
 | `bin/refresh.sh` | **CLEAN** — nothing documented is missing |
 | `bin/eval.sh --compare` | v3 habits **46/100**, these recipes **100/100** |
@@ -147,14 +147,27 @@ Livewire is newer than this skill's verification.
 
 ## Provenance
 
-All 98 files of `docs/` on `livewire/livewire@4.x`, commit `81f35ea`. v3
-differences read from the `3.x` branch. Signatures the docs omit
-(`#[Authorize]`, `#[Transition]`, `renderIsland()`, `streamIsland()`) read from
-package source and labelled where they appear.
+Verified against `livewire/livewire` **v4.4.10** (v4.4 release tokens, `wire:transition.navigate`, `wire:intersect.dwell`, model resolution reuse, and route/origin checks). v3 differences read from the `3.x` branch. Signatures the docs omit (`#[Authorize]`, `#[Transition]`, `renderIsland()`, `streamIsland()`) read from package source and labelled where they appear.
 
-**Audited clean and executed 2026-08-26, against livewire v4.4.2.**
+**Last audited 2026-12-01 against Livewire v4.4.10.**
 
 Run `bash bin/refresh.sh` when Livewire moves.
+
+---
+
+## Products and references
+
+Maintained alongside these production products and companion tooling:
+
+| Logo | Product | What it is |
+|---|---|---|
+| <img src="../assets/logos/seeranks.svg" width="24" height="24" alt="SeeRanks" /> | [**SeeRanks**](https://seeranks.com) | Transparent product discovery and ranking board for developer products (Laravel + Livewire 4). |
+| <img src="../assets/logos/main-app.svg" width="24" height="24" alt="Main App" /> | [**Main App**](https://main.app) | Curated multi-platform application directory (macOS, web, iOS, Windows) on Laravel + Livewire. |
+| <img src="../assets/logos/datavisitors.svg" width="24" height="24" alt="DataVisitors" /> | [**DataVisitors**](https://datavisitors.com) | Privacy-first software analytics for websites, apps, and servers. |
+| <img src="../assets/logos/findutils.svg" width="24" height="24" alt="FindUtils" /> | [**FindUtils**](https://findutils.com) | 460+ free browser tools with local-first processing and no signup. |
+| <img src="../assets/logos/emojifavicons.svg" width="24" height="24" alt="Emoji Favicons" /> | [**Emoji Favicons**](https://emojifavicons.com) | Edge-hosted SVG, PNG, and ICO emoji favicons in one `<link>` tag. |
+
+Companion package: [**olgunozoktas/laravel-page-performance**](https://github.com/olgunozoktas/laravel-page-performance).
 
 ---
 

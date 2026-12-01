@@ -1,7 +1,7 @@
 ---
 name: livewire-performance
 version: 1.4.0
-description: 'Use for Livewire, Blade, SEO, and Core Web Vitals performance work. Covers measuring with olgunozoktas/laravel-page-performance (perf:pages, perf:requests, perf:audit), unified anonymous Blade component compilation/memoization/folding (@perf/@blaze/@unblaze), snapshot payload size, model properties on the write connection, v4.4 model resolution reuse, computed property caching, render and poll frequency, Core Web Vitals (LCP, CLS, INP), instant pages (wire:navigate.hover, wire:transition.navigate, Speculation Rules, Early Hints), and persistent workers (Octane, FrankenPHP, Swoole, RoadRunner). Keywords: livewire performance, blade optimizer, blaze, perf:pages, perf:audit, slow component, wire:snapshot size, payload, N+1, SEO, Core Web Vitals, LCP, CLS, INP, Speculation Rules, Early Hints, wire:model.live debounce, wire:poll, #[Computed] cache persist, #[Renderless], #[Lazy], islands, wire:navigate, useWritePdo, newQueryForRestoration, morph, re-render, bottleneck, profiling, octane, frankenphp, swoole, roadrunner, flushState.'
+description: 'Use BEFORE profiling or optimizing any slow Livewire page, Blade component loop, SEO issue, or Core Web Vitals (LCP, CLS, INP) bottleneck. Covers olgunozoktas/laravel-page-performance (perf:pages, perf:requests, perf:audit), unified anonymous Blade compilation/memo/folding (@perf/@blaze/@unblaze), wire:snapshot size, write-PDO model hydration, #[Computed] cache, wire:model.live debounce, wire:poll, Speculation Rules, Early Hints, and Octane.'
 ---
 
 # Livewire, Blade, and page performance

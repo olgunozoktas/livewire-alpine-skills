@@ -1,7 +1,7 @@
 ---
 name: alpinejs-reference
 version: 1.4.0
-description: 'Use for all Alpine.js v3 work (verified through v3.17.5). Covers x-data, x-show, x-if, x-for, x-model, x-transition, x-bind, x-on, magic properties, stores, custom directives, Alpine.deferInit, performance (INP/CLS/Alpine.raw), CSP, official plugins (x-intersect.dwell, x-resize.viewport), and Livewire integration. Use it before you create, change, review, optimize, or debug Alpine behavior in Blade, Livewire, Rails, Django, Hotwire, or plain HTML. Use livewire-reference as the entry point inside Laravel Livewire projects. Keywords: alpine, alpinejs, x-data, x-init, x-show, x-if, x-for, x-model, x-modelable, x-bind, x-on, x-text, x-html, x-effect, x-ref, x-cloak, x-ignore, x-teleport, x-transition, x-id, x-intersect.dwell, x-resize.viewport, $refs, $store, $watch, $dispatch, $nextTick, $id, Alpine.data, Alpine.store, Alpine.bind, Alpine.directive, Alpine.reactive, Alpine.deferInit, Alpine.raw.'
+description: 'Use for all Alpine.js v3 work (verified through v3.17.5) before creating, changing, optimizing, or debugging Alpine code in Blade, Livewire, or plain HTML. Covers x-data, x-show, x-if, x-for, x-model, x-bind, x-on, x-transition, magics ($refs, $store, $watch, $dispatch, $nextTick), Alpine.data/store/deferInit/raw, performance (INP, CLS), CSP builds, plugins (x-intersect.dwell, x-resize.viewport), and Livewire integration.'
 ---
 
 # Alpine.js v3

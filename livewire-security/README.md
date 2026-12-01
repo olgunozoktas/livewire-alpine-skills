@@ -124,7 +124,7 @@ wrong advice, and no person notices.
 
 This tool applies the skill's own rule to the skill. It reads the installed
 `vendor/livewire/livewire` and fails when a statement no longer holds. It checks
-28 statements. Run it after a Livewire upgrade.
+34 statements (including v4.4 route/origin checks and release-token hooks). Run it after a Livewire upgrade.
 
 The tool was proved by injection. A copy of `vendor` received the Spatie
 permission middleware in the persistent list, and the check failed. The same copy
@@ -154,11 +154,26 @@ same as a broken check.** Add the defect. See the test fail. Remove the defect.
 
 ## Provenance
 
-This skill comes from `livewire/livewire` v4.4.2. The author read the code in
-`vendor/` and ran it. The text names a version when the version is important.
+Verified against `livewire/livewire` **v4.4.10** (`bin/verify-facts.php`: 34/34 statements hold; `bin/scan.php --self-test`: 27/27 pass) on **2026-12-01**. The author read the code in `vendor/` and ran it. The text names a version when the version is important.
 
-The traps and the calibration notes come from a security audit of a production
-Laravel and Livewire application.
+The traps and the calibration notes come from security audits of production
+Laravel and Livewire applications.
+
+---
+
+## Products and references
+
+Maintained alongside these production products:
+
+| Logo | Product | What it is |
+|---|---|---|
+| <img src="../assets/logos/seeranks.svg" width="24" height="24" alt="SeeRanks" /> | [**SeeRanks**](https://seeranks.com) | Transparent product discovery and ranking board for developer products (Laravel + Livewire 4). |
+| <img src="../assets/logos/main-app.svg" width="24" height="24" alt="Main App" /> | [**Main App**](https://main.app) | Curated multi-platform application directory (macOS, web, iOS, Windows) on Laravel + Livewire. |
+| <img src="../assets/logos/datavisitors.svg" width="24" height="24" alt="DataVisitors" /> | [**DataVisitors**](https://datavisitors.com) | Privacy-first software analytics for websites, apps, and servers. |
+| <img src="../assets/logos/findutils.svg" width="24" height="24" alt="FindUtils" /> | [**FindUtils**](https://findutils.com) | 460+ free browser tools with local-first processing and no signup. |
+| <img src="../assets/logos/emojifavicons.svg" width="24" height="24" alt="Emoji Favicons" /> | [**Emoji Favicons**](https://emojifavicons.com) | Edge-hosted SVG, PNG, and ICO emoji favicons in one `<link>` tag. |
+
+Companion package: [**olgunozoktas/laravel-page-performance**](https://github.com/olgunozoktas/laravel-page-performance).
 
 ---
 

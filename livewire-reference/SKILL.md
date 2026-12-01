@@ -1,7 +1,7 @@
 ---
 name: livewire-reference
 version: 1.4.0
-description: 'Use for all Laravel Livewire work. Covers Livewire v4.4 components, page routes, wire directives, PHP attributes, forms, validation, uploads, pagination, tables, modals, events, islands, performance, Blade optimization, release tokens, JavaScript, Alpine integration, Volt, Pest tests, upgrades, and debugging. Use it before you create, change, review, test, or optimize a Livewire component. It detects v2, v3, and v4 differences. Livewire v4 defaults differ from v2 and v3. Run bin/stack.sh first to load the paired Alpine skill map. Use Laravel Boost search-docs for facts newer than this snapshot. Keywords: livewire, wire:model, wire:click, wire:submit, wire:navigate, wire:transition.navigate, wire:intersect.dwell, wire:poll, wire:loading, wire:key, wire:island, Livewire\Component, Route::livewire, #[Computed], #[Validate], #[Locked], #[On], #[Url], #[Lazy], #[Async], #[Authorize], release_token, $wire, Volt, SFC, form object, hydrate, morph, snapshot, Livewire::test.'
+description: 'Use BEFORE creating, editing, reviewing, or testing any Laravel Livewire component or page. Covers Livewire v4.4 components, Route::livewire, wire directives (wire:model, wire:navigate, wire:transition.navigate, wire:intersect.dwell, wire:island), PHP attributes (#[Computed], #[Validate], #[Locked], #[On], #[Url], #[Lazy], #[Async]), release tokens, forms, uploads, Volt/SFC, Alpine/$wire, Pest tests, and v2/v3 differences.'
 ---
 
 # Livewire v4

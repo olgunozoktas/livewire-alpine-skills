@@ -31,15 +31,16 @@ element** in v3.
 
 ```
 SKILL.md                  always loaded — mental model, the three rules, Livewire pairing
-references/               5 files, 2,646 lines
+references/               6 files (directives, magics/globals, plugins, performance, extending, v2-to-v3)
 bin/review.py             14 rules, 30 self-test cases
 ```
 
 | File | Covers |
 |---|---|
 | `references/directives.md` | All 18 directives — every `x-on` and `x-model` modifier, every input type, the transition helper *and* class APIs, the `x-bind` object syntax |
-| `references/magics-globals.md` | All 9 magics, the 3 globals, `init()`/`destroy()`, lifecycle events, installing |
-| `references/plugins.md` | All 9 official plugins — mask, intersect, persist, collapse, focus/trap, anchor, sort, resize, morph |
+| `references/magics-globals.md` | All 9 magics, globals (`Alpine.data`, `Alpine.store`, `Alpine.bind`, `Alpine.deferInit`, `Alpine.raw`), `init()`/`destroy()`, lifecycle events, installing |
+| `references/plugins.md` | All 9 official plugins — mask, intersect (`x-intersect.dwell`), persist, collapse, focus/trap, anchor, sort, resize (`x-resize.viewport`), morph |
+| `references/performance.md` | INP, CLS, FOUC prevention (`[x-cloak]`, `Alpine.deferInit`), `Alpine.raw()` for large read-only datasets, `x-for :key`, `x-show` vs `x-if`, CSP builds |
 | `references/extending.md` | `Alpine.directive()` and `Alpine.magic()`, `evaluateLater`/`effect`/`cleanup`, authoring plugins, the reactivity engine, async, the CSP build |
 | `references/v2-to-v3.md` | The v2 → v3 upgrade guide — every breaking change and both deprecations |
 
@@ -72,7 +73,7 @@ component.
 
 ## Using it with Livewire
 
-Livewire bundles **Alpine 3.16.3** and every Alpine plugin except
+Livewire v4.4 bundles **Alpine v3** (verified through **v3.17.5**) and every Alpine plugin except
 `@alpinejs/ui`. Do not add a second copy — that gives you
 "Detected multiple instances of Alpine running" and `$wire is not defined`.
 
@@ -86,22 +87,39 @@ Livewire one, because it calls a component action directly:
 | Teleporting markup | `x-teleport` | `@teleport` |
 
 **`wire:transition` is not `x-transition`.** In Livewire v4 it uses the View
-Transitions API and takes no modifiers; Alpine's keeps its full modifier and
+Transitions API (including `wire:transition.navigate` in v4.4); Alpine's keeps its full modifier and
 class API.
 
 ---
 
 ## Provenance
 
-All 55 files of `packages/docs/src/en` in
-[`alpinejs/alpine`](https://github.com/alpinejs/alpine). Version 3.16.3 — what
-Livewire 4.x bundles.
+Verified against `packages/docs/src/en` and source in
+[`alpinejs/alpine`](https://github.com/alpinejs/alpine) through **v3.17.5**
+(`Alpine.deferInit`, `Alpine.raw`, `x-intersect.dwell`, `x-resize.viewport`,
+and CSP build hardening).
 
 Coverage is verified by extracting the API surface — every directive, magic,
 global and plugin — and diffing it against the skill.
-**Last audit 2026-08-26: clean.**
+**Last audit 2026-12-01: clean.**
 
 The Livewire skill's `bin/refresh.sh` re-audits this one too.
+
+---
+
+## Products and references
+
+Maintained alongside these production products:
+
+| Logo | Product | What it is |
+|---|---|---|
+| <img src="../assets/logos/seeranks.svg" width="24" height="24" alt="SeeRanks" /> | [**SeeRanks**](https://seeranks.com) | Transparent product discovery and ranking board for developer products (Laravel + Livewire 4). |
+| <img src="../assets/logos/main-app.svg" width="24" height="24" alt="Main App" /> | [**Main App**](https://main.app) | Curated multi-platform application directory (macOS, web, iOS, Windows) on Laravel + Livewire. |
+| <img src="../assets/logos/datavisitors.svg" width="24" height="24" alt="DataVisitors" /> | [**DataVisitors**](https://datavisitors.com) | Privacy-first software analytics for websites, apps, and servers. |
+| <img src="../assets/logos/findutils.svg" width="24" height="24" alt="FindUtils" /> | [**FindUtils**](https://findutils.com) | 460+ free browser tools with local-first processing and no signup. |
+| <img src="../assets/logos/emojifavicons.svg" width="24" height="24" alt="Emoji Favicons" /> | [**Emoji Favicons**](https://emojifavicons.com) | Edge-hosted SVG, PNG, and ICO emoji favicons in one `<link>` tag. |
+
+Companion package: [**olgunozoktas/laravel-page-performance**](https://github.com/olgunozoktas/laravel-page-performance).
 
 ---
 

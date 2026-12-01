@@ -1,7 +1,7 @@
 ---
 name: livewire-security
 version: 1.4.0
-description: 'Use for Livewire security work (verified on livewire/livewire v4.4.10). Covers what a public property publishes, snapshot serialization, #[Locked], the persistent middleware gap, v4.4 route/origin checks and release tokens, model class and key disclosure, and response-level leak detection. Use it before you ship a component on a public route. Use it before you put a model on a public property. Use it when a security review must prove that its own checks can fail. Keywords: livewire security, wire:snapshot, dehydrate, hydrate, #[Locked], CannotUpdateLockedPropertyException, ModelSynth, morphMap, PersistentMiddleware, release_token, livewire update endpoint, public property leak, IDOR, Livewire::test, canary test, PII, primary key disclosure, octane, flushState, static state between requests.'
+description: 'Use before shipping a Livewire component on a public route, storing a model on a public property, or running a Livewire security review (verified on v4.4.10). Covers wire:snapshot disclosure, #[Locked], ModelSynth and morphMap leaks, PersistentMiddleware gaps, v4.4 route/origin checks, release tokens, IDOR, Octane static-state leaks, response leak scanning, and canary Livewire::test proofs.'
 ---
 
 # Livewire security

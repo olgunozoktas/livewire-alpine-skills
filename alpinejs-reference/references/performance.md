@@ -69,8 +69,10 @@ existing DOM nodes instead of tearing them down.
     `x-transition`, counts toward initial DOM node count).
   - `x-if` omits heavy hidden panels (modals, drawers, secondary tabs) from the
     initial DOM so first render stays light.
-- **Reserve space for async regions:** give containers initialized by `x-init`
-  or `x-intersect` an explicit `min-height` or CSS `aspect-ratio`.
+- **Reserve space for async regions and scrollbars:** give containers initialized by `x-init`
+  or `x-intersect` an explicit `min-height` or CSS `aspect-ratio`, and add
+  `html { scrollbar-gutter: stable; }` when using `x-trap.noscroll` so locking
+  body scroll does not shift the page horizontally.
 
 ---
 
@@ -117,3 +119,25 @@ existing DOM nodes instead of tearing them down.
   }
   ```
   Never apply `content-visibility: auto` to above-the-fold hero or LCP content.
+- **Virtualize lists over ~500 rows:** progressive "load more" appends still grow
+  DOM size indefinitely on deep scroll. For 1,000+ rows, combine a fixed-height
+  virtual scroll window (`ROW_HEIGHT` + `OVERSCAN` + `@scroll.passive` rAF) with
+  `Alpine.raw()` and chunked `scheduler.yield()` filtering so live DOM nodes stay
+  constant (~25–40 elements) and INP stays under 50 ms.
+
+---
+
+## 6 · Verify Alpine performance and strict CSP
+
+Run deterministic static checks before shipping:
+
+```bash
+python3 <alpinejs-reference>/bin/review.py resources/views/**/*.blade.php
+python3 <alpinejs-security>/bin/review-security.py resources/views/**/*.blade.php
+php artisan perf:audit --category=alpine
+```
+
+In browser/Playwright checks under strict CSP (no `'unsafe-eval'`), assert:
+- Zero `securitypolicyviolation` events and zero console errors on mount and interaction.
+- `CLS === 0` across initial load, drawer open (`x-cloak` + `scrollbar-gutter: stable`), and row selection.
+- `INP < 200 ms` while typing filters across the full dataset, plus dwell timers firing at the exact duration and cancelling on scroll-out or tab hide.

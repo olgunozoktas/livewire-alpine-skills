@@ -1,0 +1,8 @@
+<svg width="64" height="64" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">FindUtils</title>
+  <rect width="256" height="256" rx="46.08" fill="#3b82f6" />
+  <rect x="38.4" y="38.4" width="79.36" height="79.36" rx="19.84" fill="#ffffff" />
+  <rect x="138.24" y="38.4" width="79.36" height="79.36" rx="19.84" fill="#ffffff" />
+  <rect x="38.4" y="138.24" width="79.36" height="79.36" rx="19.84" fill="#ffffff" />
+  <rect x="138.24" y="138.24" width="79.36" height="79.36" rx="19.84" fill="#ffffff" />
+</svg>
