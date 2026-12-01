@@ -181,6 +181,20 @@ $checks = [
     // RULE 8 — the payload guards, none of which appear in the documentation.
     checkFile($vendor, 'config/livewire.php', 'max_nesting_depth',
         'The payload guards still exist in config, where a shallow merge can drop them'),
+
+    // v4.4.10 hardenings and performance invariants.
+    checkFile($vendor, 'src/Features/SupportFileUploads/TemporaryUploadedFile.php', "'.bin'",
+        'Temporary uploaded files use a fixed .bin extension rather than the client extension'),
+    checkFile($vendor, 'src/Features/SupportFileUploads/TemporaryUploadedFile.php', 'extractPathFromSignedPath',
+        'Temporary upload paths are HMAC-signed before deserialization'),
+    checkFile($vendor, 'src/Mechanisms/HandleComponents/HandleComponents.php', "['render', 'with']",
+        'Both render() and with() are excluded from client-callable subclass methods'),
+    checkFile($vendor, 'src/Features/SupportReleaseTokens/SupportReleaseTokens.php', 'ReleaseToken::verify',
+        'Release tokens are verified before the snapshot checksum'),
+    checkFile($vendor, 'src/Mechanisms/PersistentMiddleware/PersistentMiddleware.php', 'getRouteContext',
+        'PersistentMiddleware pins snapshot origin and route context across updates'),
+    checkFile($vendor, 'src/Features/SupportModels/ModelSynth.php', 'SupportModels::getResolvedModel',
+        'ModelSynth reuses models already resolved in the same request'),
 ];
 
 // RULE 5, the part that matters most. The skill tells a reader that a permission

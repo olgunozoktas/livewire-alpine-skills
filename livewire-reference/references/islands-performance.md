@@ -429,11 +429,12 @@ with utility classes, and works across component boundaries.
 <div wire:poll>...</div>              {{-- default interval --}}
 <div wire:poll.5s>...</div>
 <div wire:poll.500ms="refreshData">...</div>
+<div wire:poll.2m>...</div>           {{-- minutes modifier (v4.4+) --}}
 ```
 
 | Modifier | Effect |
 |---|---|
-| `.Ns` / `.Nms` | Interval |
+| `.Nm` / `.Ns` / `.Nms` | Interval in minutes (v4.4+), seconds, or milliseconds |
 | `.keep-alive` | Keep polling while the tab is in the background |
 | `.visible` | Only poll while the element is in the viewport |
 
@@ -467,8 +468,20 @@ enough time to load most of a page before the click completes. More aggressive:
 <a href="/posts" wire:navigate.hover>Posts</a>
 ```
 
-`.hover` prefetches after 60 ms of hover. It increases server load, because not
-every hovered link is clicked.
+`.hover` prefetches after 60 ms of hover **or keyboard focus** (cancelling on blur
+in v4.4+). It increases server load, because not every hovered link is clicked.
+Same-page `#fragment` links scroll directly without fetching or swapping.
+
+**Element-scoped navigation transitions (`wire:transition.navigate`, v4.4+):**
+```blade
+<main wire:transition.navigate>
+    <h1 wire:transition.navigate="post-{{ $post->id }}">{{ $post->title }}</h1>
+</main>
+```
+When any element carries `wire:transition.navigate`, Livewire disables the
+default full-page root fade so sidebars and navbars remain stationary while the
+named region or shared element animates smoothly. Style it via
+`html:active-view-transition-type(navigate)::view-transition-old(livewire-navigate)`.
 
 **Persisting elements across visits:**
 ```blade
@@ -615,3 +628,15 @@ viewport.
   longer.
 - **`wire:model` without `.live`** — the default. Do not add `.live` unless the
   server genuinely needs each keystroke.
+- **Anonymous Blade component optimization (`olgunozoktas/laravel-page-performance`)** —
+  compile anonymous `<x-...>` components into OPcache PHP functions
+  (`PagePerformance::optimize()->in(...)`), add bounded request memoization
+  (`memo: true`) for repeated icons/badges, and fold pure static primitives
+  (`fold: true`, with `@unblaze` for dynamic islands). Profile pages with
+  `php artisan perf:pages` (including SEO and Core Web Vitals HTML checks) and
+  run `php artisan perf:audit` for static Blade/Livewire/Alpine/CWV checks.
+- **Public multi-page instant loads** — use `@perfSpeculationRules` on public
+  MPA links (automatically excludes `[wire\:navigate]`, `/logout`, `/admin`, and
+  `/livewire-*`), pair `fetchpriority="high"` with explicit `width`/`height` on
+  the hero LCP image (never combined with `loading="lazy"`), and use
+  `livewire-performance` for measurement-driven optimization.

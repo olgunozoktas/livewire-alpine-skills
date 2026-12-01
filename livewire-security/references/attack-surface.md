@@ -4,8 +4,8 @@
 features that carry their own risk.
 
 Each statement names the file that proves it. The author read
-`livewire/livewire` v4.4.2 in `vendor/`. Run `bin/verify-facts.php` after an
-upgrade.
+`livewire/livewire` v4.4.10 in `vendor/` (audited 2026-12-01). Run
+`bin/verify-facts.php` after an upgrade.
 
 A statement marked **unverified** needs a test before you rely on it.
 
@@ -157,14 +157,17 @@ temporary disk therefore holds the file before your rule sees it.
 
 **Set `livewire.temporary_file_upload.rules` for the temporary disk as well.**
 
-### The original name and the extension come from the client
+### The original name comes from the client; temporary files use a fixed `.bin` extension (v4.4.10)
 
-`TemporaryUploadedFile.php:215` stores the client name as base64 inside the
-generated filename. `TemporaryUploadedFile.php:207` uses
-`$file->getClientOriginalExtension()` for the stored extension.
+`TemporaryUploadedFile.php:219-230` now always appends a fixed `.bin` extension
+(`generateHashName()` and `generateHashNameWithOriginalNameEmbedded()`) and
+signs serialized temporary paths with HMAC (`signPath()` /
+`extractPathFromSignedPath()` at `:286-309`). On older Livewire releases, the
+temporary file used `$file->getClientOriginalExtension()`. The client filename
+is still base64-embedded as metadata.
 
 **Never use `getClientOriginalName()` as a storage path.** Never trust the
-extension.
+client filename or extension when moving the file to permanent storage.
 
 ### The mime type IS read from the file contents
 
@@ -702,6 +705,37 @@ public, non-static properties declared on the user's own subclass, excluding
 travels the ordinary `updates` path, so it meets the public-property check, the
 `#[Locked]` check and type coercion. **The magic list is not a boundary** — the
 public-property and public-method checks are.
+
+---
+
+## 22 · Security hardenings verified in Livewire v4.4.3–v4.4.10
+
+Verified directly in `vendor/livewire/livewire` v4.4.10 (`verify-facts.php` pins
+the key invariants):
+
+- **Origin and route-context verification:** `PersistentMiddleware.php:43-44, 115, 195`
+  records `memo.origin` and `memo.route` (`uri` + `domain`) in the snapshot and
+  aborts `404` if a subsequent update request arrives from a different origin or
+  matches a different route context. Persistent middleware responses are also
+  returned on subsequent update requests.
+- **`with()` blocked from client calls:** `HandleComponents.php:583` strips both
+  `'render'` and `'with'` from the callable subclass method list, preventing a
+  client from directly invoking a component's `with()` view-data hook.
+- **Debug-only error detail:** `CannotUpdateLockedPropertyException.php:21-26`
+  and typed-property `TypeError` probes (`HandleComponents.php:534-536`) return
+  generic HTTP `419` when `config('app.debug')` is `false`, avoiding leaking
+  internal property names or types to scanners.
+- **Release tokens run before checksum:** `SupportReleaseTokens.php:19-21`
+  verifies `memo.release` before `Checksum::verify()`, so stale open tabs after
+  a deploy receive `419` without burning the IP checksum failure rate limit.
+- **`#[Authorize]` parity and exception hook:** `BaseAuthorize.php:40-60`
+  resolves method dependencies the same way as the action and honors the
+  component's `exception()` hook on early return.
+- **`ArrayShapedSynth` input guard:** `HandleSynths.php:100` rejects non-array
+  client payloads for array-shaped synths (`ArraySynth`, `CollectionSynth`,
+  `FormObjectSynth`, `WireableSynth`, `StdClassSynth`).
+- **CSP nonce check on `wire:navigate`:** fetched scripts are validated against
+  the active CSP nonce during SPA navigation.
 
 
 ---

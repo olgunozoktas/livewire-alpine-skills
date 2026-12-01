@@ -1,7 +1,7 @@
 ---
 name: livewire-security
-version: 1.3.1
-description: 'Use for Livewire security work. Covers what a public property publishes, snapshot serialization, #[Locked], the persistent middleware gap, model class and key disclosure, and response-level leak detection. Use it before you ship a component on a public route. Use it before you put a model on a public property. Use it when a security review must prove that its own checks can fail. Keywords: livewire security, wire:snapshot, dehydrate, hydrate, #[Locked], CannotUpdateLockedPropertyException, ModelSynth, morphMap, PersistentMiddleware, livewire update endpoint, public property leak, IDOR, Livewire::test, canary test, PII, primary key disclosure, octane, flushState, static state between requests.'
+version: 1.4.0
+description: 'Use before shipping a Livewire component on a public route, storing a model on a public property, or running a Livewire security review (verified on v4.4.10). Covers wire:snapshot disclosure, #[Locked], ModelSynth and morphMap leaks, PersistentMiddleware gaps, v4.4 route/origin checks, release tokens, IDOR, Octane static-state leaks, response leak scanning, and canary Livewire::test proofs.'
 ---
 
 # Livewire security
@@ -32,9 +32,10 @@ Set `LW_SKILLS_NO_UPDATE_CHECK=1` to switch the check off.
 The Livewire threat model is different from the Laravel threat model. One keyword
 causes most of the difference.
 
-**Provenance.** This skill comes from `livewire/livewire` v4.4.2. The author read
-the code in `vendor/` and ran it. Every statement about the framework is
-verified by execution. The text names a version when the version is important.
+**Provenance.** This skill comes from `livewire/livewire` v4.4.10 (audited
+2026-12-01). The author read the code in `vendor/` and ran `verify-facts.php`
+against it. Every statement about the framework is verified by execution. The
+text names a version when the version is important.
 
 Use the `livewire-reference` skill for all other Livewire work.
 
@@ -323,7 +324,7 @@ skill then gives confident wrong advice, and no person notices.
 
 This tool applies the rule above to the skill. It reads the installed
 `vendor/livewire/livewire` and fails when a statement no longer holds. It checks
-28 statements. Run it after a Livewire upgrade.
+34 statements. Run it after a Livewire upgrade.
 
 ### `octane-driver.php` and `octane-probe.php`
 

@@ -1,14 +1,42 @@
-# Measuring a Livewire request
+# Measuring a Livewire page and request
 
-**Do not optimise from a guess.** This file gives you the three numbers that
-decide what to change, and a service provider that produces all three.
-
-Every number here is one you collect from your own application. Nothing in this
-file is a benchmark from somewhere else.
+**Do not optimize from a guess.** Collect real numbers before changing code,
+then measure the exact same numbers after the change.
 
 ---
 
-## The three numbers
+## Option A — `olgunozoktas/laravel-page-performance` (recommended)
+
+When `olgunozoktas/laravel-page-performance` is installed, one command profiles
+every GET route with warmup, OPcache/load checks, SQL duplicate/N+1 detection,
+Livewire per-component timing and snapshot bytes, Blade optimizer hit rates, and
+deterministic SEO + Core Web Vitals HTML checks:
+
+```bash
+# Always enable OPcache in CLI before judging wall-clock times:
+php -d opcache.enable_cli=1 artisan perf:pages
+php -d opcache.enable_cli=1 artisan perf:pages --only=dashboard --repeat=9
+php -d opcache.enable_cli=1 artisan perf:pages --host=acme.app.test
+php -d opcache.enable_cli=1 artisan perf:pages --json
+
+# Named POST / API write requests (rolled back inside DB transactions):
+php -d opcache.enable_cli=1 artisan perf:requests
+
+# Static Blade, Livewire, Alpine, and CWV code audit (pure PHP or optional Rust CLI):
+php artisan perf:audit
+```
+
+Separate **Defects** (drive to zero: `repeated-query`, `n-plus-one`,
+`snapshot-heavy`, `vendor-bound`, `render-blocking-script`, `lcp-lazy-conflict`,
+`image-missing-dimensions`, `missing-title`, etc.) from **Characteristics**
+(`db-bound`, `livewire-bound`, `large-dom`, `uncacheable` with a per-session
+token).
+
+---
+
+## Option B — zero-dependency measurement (no package installed)
+
+### The three numbers
 
 | Number | What it tells you | A figure worth looking at |
 |---|---|---|

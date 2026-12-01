@@ -294,6 +294,29 @@ button.addEventListener('click', () => {
 
 That is the entire mechanism behind every directive.
 
+> **Async reads are not tracked.** `Alpine.effect()` tracks only properties read
+> synchronously during the effect callback. A property read inside `setTimeout`,
+> `requestAnimationFrame`, or after an `await` does not subscribe the effect to
+> future changes of that property.
+
+### Deferring subtree initialization — `Alpine.deferInit()` (v3.17+)
+
+Pair `Alpine.interceptInit()` with `Alpine.deferInit(el, promise)` when an
+element must wait for an async prerequisite (such as a dynamic ES module import)
+before Alpine initializes its children:
+
+```js
+Alpine.interceptInit((el) => {
+    if (el.hasAttribute('data-async-widget')) {
+        Alpine.deferInit(el, import('./widget.js'))
+    }
+})
+```
+
+While the promise is pending, Alpine suspends `initTree()` on that subtree and
+keeps `[x-cloak]` active until the promise settles. Livewire v4.4 uses this
+mechanism to preload component `<script>` modules before running child directives.
+
 ---
 
 ## Async

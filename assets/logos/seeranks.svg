@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">SeeRanks.com</title>
+  <desc id="desc">Three rank bars climb to a coral sponsored position.</desc>
+  <style>
+    .bg { fill: #fdf9f6; }
+    .ink { fill: #1f2328; }
+    .coral { fill: #f4622f; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1815; }
+      .ink { fill: #f6f1ed; }
+      .coral { fill: #ff7a4d; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="16"/>
+  <rect class="ink" x="10" y="36" width="13" height="18" rx="4"/>
+  <rect class="ink" x="25.5" y="24" width="13" height="30" rx="4"/>
+  <rect class="coral" x="41" y="12" width="13" height="42" rx="4"/>
+  <circle class="coral" cx="16.5" cy="33" r="5"/>
+</svg>
