@@ -450,12 +450,23 @@ Animates an element in and out.
 ```blade
 <div wire:transition>…</div>
 <div wire:transition="fade-name">…</div>
+<main wire:transition.navigate>…</main>
+<h2 wire:transition.navigate="post-{{ $post->id }}">{{ $post->title }}</h2>
 ```
 
-> **v4 rewrote this.** It now uses the browser's **View Transitions API** and
-> accepts **no modifiers**. The v3 modifiers `.opacity`, `.scale`,
-> `.duration.500ms` and `.origin.top` were all removed. With no expression it
-> uses `match-element` as the transition name.
+> **v4 rewrote this.** It now uses the browser's **View Transitions API**.
+> The v3 modifiers `.opacity`, `.scale`, `.duration.500ms` and `.origin.top`
+> were all removed. With no expression it uses `match-element` as the
+> transition name.
+>
+> **v4.4 adds `wire:transition.navigate`** for element-scoped transitions during
+> `wire:navigate` visits. When any element carries `wire:transition.navigate`,
+> Livewire disables the default full-page root fade so sidebars and headers stay
+> stationary while `<main>` or named shared elements (`wire:transition.navigate="post-1"`)
+> animate across pages. Target navigation transitions in CSS with
+> `html:active-view-transition-type(navigate)::view-transition-old(livewire-navigate)`
+> (and `::view-transition-new(...)`). Livewire skips navigation transitions when
+> `prefers-reduced-motion` is enabled or when a modal `<dialog>` / popover is open.
 >
 > Alpine's `x-transition` is unrelated and keeps its full modifier and class API.
 
@@ -497,11 +508,12 @@ Polls the server on an interval. **Default 2.5 seconds.**
 <div wire:poll="refreshSubscribers">…</div>
 <div wire:poll.15s>…</div>
 <div wire:poll.15000ms>…</div>
+<div wire:poll.1m>…</div>
 ```
 
 | Modifier | Effect |
 |---|---|
-| `.Ns` / `.Nms` | Interval |
+| `.Nm` / `.Ns` / `.Nms` | Interval in minutes (v4.4+), seconds, or milliseconds |
 | `.keep-alive` | Keep polling while the tab is backgrounded |
 | `.visible` | Only poll while the element is in the viewport |
 
@@ -540,6 +552,11 @@ Runs an action when an element enters or leaves the viewport.
 | `.full` | Wait until the whole element is visible |
 | `.threshold.[0-100]` | Custom visibility percentage |
 | `.margin.[value]` | Margin around the viewport (`.margin.200px`, `.margin.10%`) |
+| `.parent` | Observe intersection within the parent scroll container instead of the viewport (v4.4+) |
+| `.dwell` / `.dwell.[duration]` | Require continuous visibility for the duration (default `250ms`, e.g. `.dwell.1s`); cancels if the element leaves or the tab is hidden (v4.4+) |
+| `.renderless` | Skip component re-render after the intersection action (v4.4+) |
+| `.async` | Run the intersection action in parallel without queueing (v4.4+) |
+| `.preserve-scroll` | Preserve scroll position across the intersection update (v4.4+) |
 
 ---
 
@@ -555,9 +572,10 @@ URL, `<title>` and `<body>`.
 <a href="/posts" wire:navigate.hover>Posts</a>
 ```
 
-`.hover` prefetches after 60 ms of hovering. It increases server load, since not
-every hovered link is clicked. Without it, Livewire already starts fetching on
-mouse-*down*.
+`.hover` prefetches after 60 ms of hovering **or keyboard focus** (cancelling on
+blur in v4.4+). It increases server load, since not every hovered link is
+clicked. Without it, Livewire already starts fetching on mouse-*down*. Same-page
+`#fragment` links scroll directly without fetching or swapping the page.
 
 ### wire:navigate:scroll
 

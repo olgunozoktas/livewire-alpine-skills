@@ -46,9 +46,13 @@ plain `wire:model`.
 **Cause A — a model property.** `ModelSynth` restores each model property with
 `newQueryForRestoration($key)->useWritePdo()->firstOrFail()`.
 
-**On PHP 8.4 and later the query is deferred** until something touches the model
-(`SupportModels/IsLazy.php:36`, `ReflectionClass::newLazyProxy`). **Below PHP
-8.4 it runs on every hydrate**, touched or not.
+- **On PHP 8.4 and later the query is deferred** until something touches the model
+  (`SupportModels/IsLazy.php:36`, `ReflectionClass::newLazyProxy`). **Below PHP
+  8.4 it runs on every hydrate**, touched or not.
+- **On Livewire v4.4.3+ resolved models are reused per request**
+  (`SupportModels::getResolvedModel()`): a model already bound by
+  `SubstituteBindings` or another hydrated property does not run a duplicate
+  `SELECT` in the same update request.
 
 **Cause B — a computed property.** `#[Computed]` memoizes for ONE request. The
 same query therefore runs again on the next request.
@@ -108,7 +112,14 @@ connection.
 
 **Cause.** The region renders with everything else, on the first paint.
 
-**Fix.** `#[Lazy]`, so the page renders and the region loads after.
+**Fix.** `#[Lazy]` (loads on scroll) or `#[Defer]` (loads right after paint), or
+`@island(lazy: true)` / `@island(defer: true)` / `@island(skip: true)` when you
+do not need a separate component. When several lazy widgets sit on one page and
+you want one combined HTTP request instead of parallel requests, use
+`#[Lazy(bundle: true)]` / `#[Defer(bundle: true)]` (`lazy.bundle` / `defer.bundle`).
+
+Always size `@placeholder` to match the final height so the page suffers zero
+Cumulative Layout Shift (CLS).
 
 **Read the security note first.** A lazy component base64-encodes its mount
 parameters into the page. Pass an identifier, never a secret or a whole record.
@@ -118,11 +129,12 @@ See the `livewire-security` skill.
 
 ## 7 · The server is busy with visitors who are not doing anything
 
-**Cause.** `wire:poll` with no interval polls every 2 seconds, for every open
-tab, forever. A page left open overnight is 43,200 requests.
+**Cause.** `wire:poll` with no interval polls every 2.5 seconds, for every open
+tab, forever.
 
-**Fix.** Give it an interval — `wire:poll.30s` — and add `.visible` so a tab in
-the background stops.
+**Fix.** Give it an explicit interval — `wire:poll.30s` or `wire:poll.1m`
+(minutes modifier added in v4.4+) — and add `.visible` so off-screen elements
+stop polling.
 
 For a genuinely live surface, prefer broadcasting over polling.
 
@@ -237,11 +249,67 @@ about workers.
 
 ---
 
+## 12 · Anonymous Blade components inside loops dominate PHP render time
+
+**Cause.** Standard Blade renders every `<x-badge>`, `<x-icon>`, or `<x-card>`
+through Laravel's view factory, file lookup, and event dispatch on every loop
+iteration.
+
+**Confirm.** Run `php artisan perf:audit --category=blade` to list `<x-...>`
+tags inside `@foreach`/`@forelse` loops, and measure the route with
+`php -d opcache.enable_cli=1 artisan perf:pages --json` (check the `blade`
+telemetry block).
+
+**Fix.** Enable the unified Blade optimizer in
+`olgunozoktas/laravel-page-performance`:
+
+```php
+PagePerformance::optimize()
+    ->in(resource_path('views/components'))
+    ->in(resource_path('views/components/icons'), memo: true)
+    ->in(resource_path('views/components/static'), fold: true)
+    ->includeVendorAnonymous();
+```
+
+- Start with default function compilation (`compile: true`, ~18x faster).
+- Enable `memo: true` (~56x faster, bounded to 2,048 entries per request and
+  flushed on Octane) on repeated icons, badges, and status pills.
+- Enable `fold: true` (~485x faster) only on pure static components; wrap any
+  dynamic runtime value inside `@unblaze(scope: [...]) ... @endunblaze`.
+- Never fold a component that reads `auth()`, `session()`, `request()`, `@csrf`,
+  `$errors`, `now()`, `route()`, `__()`, `DB::`, or mounts `<livewire:>`.
+  `FoldSafetyChecker` rejects those automatically (and throws in `strict_fold`
+  mode).
+- Verify HTML parity after enabling optimization: `perf:pages` and your feature
+  tests should emit identical HTML while PHP render time drops.
+
+---
+
+## 13 · Poor Core Web Vitals (LCP, CLS, INP) and sluggish page transitions
+
+**Cause.** Even a 15 ms PHP response feels slow if `<head>` scripts block
+rendering, the hero image is lazy-loaded, images omit dimensions, fonts download
+twice, or every link waits for a full network round trip on click.
+
+**Confirm.** Run `php artisan perf:pages` (the built-in HTML auditor flags SEO
+and Core Web Vitals defects on every full HTML route) and `php artisan perf:audit --category=cwv`.
+
+**Fix.**
+
+| Metric | Action |
+|---|---|
+| **LCP** | Put `fetchpriority="high"` on the 1 hero image; NEVER pair it with `loading="lazy"`; add `defer`/`async`/`type="module"` to `<script src>`; add `crossorigin` to `<link rel="preload" as="font">`; emit HTTP `Link` preload headers via `AddPerformanceHints`. |
+| **CLS** | Set explicit `width` and `height` (or CSS `aspect-ratio`) on every `<img>`; put `[x-cloak] { display: none !important; }` in critical CSS; size `@placeholder` skeletons to the final height. |
+| **INP** | Keep `x-data` concise (`Alpine.data()` instead of large inline objects); apply `content-visibility: auto` + `contain-intrinsic-size` strictly below the fold; split >50 ms JS loops with `scheduler.yield()`. |
+| **Instant navigation** | Use `wire:navigate.hover` + `wire:transition.navigate` inside Livewire SPA pages; add `@perfSpeculationRules` on public multi-page routes (automatically excludes `/logout`, `/admin`, `/livewire-*`, and `[wire\:navigate]`). |
+
+---
+
 ## What to do first
 
 In order, because this order finds the biggest cost soonest:
 
-1. Measure the snapshot bytes of every component on the page. One paste.
-2. Open the network tab and interact. Count requests per interaction.
-3. Count queries for one interaction.
-4. Only then change code, and measure the same three numbers again.
+1. Run `php -d opcache.enable_cli=1 artisan perf:pages` and `php artisan perf:audit` (or paste the console snapshot script).
+2. Fix deterministic defects first: repeated queries, N+1 loops, oversized snapshots, render-blocking scripts, and LCP/CLS HTML issues.
+3. Optimize hot anonymous Blade components (`PagePerformance::optimize()`) and request frequency (`wire:model`, `wire:poll`, `@island`, `#[Renderless]`).
+4. Measure the exact same numbers again and record before/after in the pull request.

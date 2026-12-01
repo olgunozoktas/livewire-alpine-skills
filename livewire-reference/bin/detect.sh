@@ -130,6 +130,9 @@ else
 fi
 grep -q '"pestphp/pest"' composer.json 2>/dev/null \
     && kv "test runner" "Pest" || kv "test runner" "PHPUnit"
+if grep -q '"olgunozoktas/laravel-page-performance"' composer.json 2>/dev/null; then
+    kv "page-performance" "installed — use perf:pages, perf:audit, and PagePerformance::optimize()"
+fi
 
 say ""
 say "== Sanity checks"
@@ -153,8 +156,8 @@ fi
 say ""
 say "== Is this skill current?"
 SKILL_MINOR="4.4"       # highest livewire minor this skill has been verified against
-SKILL_AUDIT="2026-08-26"
-kv "skill verified against" "livewire $SKILL_MINOR (audited $SKILL_AUDIT)"
+SKILL_AUDIT="2026-12-01"
+kv "skill verified against" "livewire $SKILL_MINOR (v4.4.10, audited $SKILL_AUDIT)"
 if [ -n "$LW" ] && [ "$MAJOR" = "4" ]; then
     PROJ_MINOR=$(printf '%s' "$LW" | sed 's/^v//' | cut -d. -f1,2)
     if [ "$PROJ_MINOR" != "$SKILL_MINOR" ] \

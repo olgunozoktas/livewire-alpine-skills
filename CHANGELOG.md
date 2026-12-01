@@ -8,6 +8,33 @@ one line when a newer release exists. It stays silent in every other case.
 
 ---
 
+## 1.4.0 — 2026-12-01
+
+### Updated — Livewire v4.4.10 and Alpine.js v3.17.5
+
+- **`livewire-reference`:** updated through `livewire/livewire v4.4.10`:
+  - `wire:transition.navigate` (element-scoped and named shared-element transitions across `wire:navigate`, disabling default full-page root fade).
+  - `wire:intersect` new modifiers: `.dwell.[duration]` (default `250ms`), `.parent`, `.renderless`, `.async`, `.preserve-scroll`.
+  - `wire:poll.[N]m` minutes interval modifier.
+  - `wire:navigate.hover` keyboard focus trigger (60 ms, cancels on blur) and same-page `#fragment` skip.
+  - Component `<script>` preloading and `Alpine.deferInit()` tree suspension; `$wire.$on()` direct payload argument clarification.
+  - **Release tokens** (`config/livewire.php` `release_token` and `public static function releaseToken(): string`), verified before snapshot checksum so deployments return `419` without burning the IP checksum rate limit.
+  - `ArrayShapedSynth` interface, `assertRenderSkipped()` / `assertRenderNotSkipped()`, `reset()` preserving uninitialized typed properties without defaults, `$wire.upload()` client-side resize/crop pattern, scalar/`Htmlable` attribute-forwarding allowlist, and `detect.sh` detection of `olgunozoktas/laravel-page-performance`.
+- **`livewire-performance`:**
+  - Documented the unified Blade anonymous component optimizer (`PagePerformance::optimize()`, `@perf`/`@blaze`/`@unblaze`, compile/memo/fold, six upstream Blaze edge cases prevented), SEO and Core Web Vitals HTML auditing (`perf:pages`), instant-page helpers (`@perfSpeculationRules`, `AddPerformanceHints`), and `perf:audit` in `olgunozoktas/laravel-page-performance` v0.3.0+.
+  - Documented Livewire v4.4.3+ per-request resolved model reuse (`SupportModels::getResolvedModel()`) and `#[Lazy(bundle: true)]` / `#[Defer(bundle: true)]`.
+  - **Fixed `bin/scan-performance.php`:** fixed the subdirectory walk bug (now scans non-app-root directories directly, reports scanned file count, and exits `2` on 0 files scanned), implemented the previously stubbed `computed-in-loop` rule, added `use App\Models\...` detection to `model-on-public-property`, and added four deterministic rules (`cached-computed-no-key`, `lcp-lazy-conflict`, `render-blocking-script`, `unsafe-fold-component`). **27 self-test checks** (up from 13).
+- **`alpinejs-reference`:** updated through `alpinejs/alpine v3.17.5`:
+  - `x-intersect.dwell[.duration]`, `x-resize.viewport` (`window.visualViewport`), `Alpine.deferInit()` + `Alpine.interceptInit()`, async read tracking caveat in `Alpine.effect()`, `x-cloak` morph fix, minified `x-for` syntax, and `$watch`/`x-modelable` cleanup.
+  - Added **`references/performance.md`** covering `Alpine.data()` vs large inline `x-data`, `Alpine.raw()`, `x-show` vs `x-if`, critical `[x-cloak]`, `.passive`/`.debounce`, `x-intersect.once`, `x-ignore`, `content-visibility: auto`, and `scheduler.yield()`.
+- **`livewire-security` & `alpinejs-security`:**
+  - Updated `livewire-security` for `v4.4.10` (fixed `.bin` extension + HMAC-signed temporary upload paths, `PersistentMiddleware` `memo.origin` + `memo.route` checks, `with()` blocked alongside `render()`, debug-only locked/TypeError detail, release tokens before checksum, `#[Authorize]` parameter parity + exception hook, `ArrayShapedSynth`, `wire:navigate` CSP nonce check).
+  - Expanded `livewire-security/bin/verify-facts.php` from 28 to **34 statements**, verified `34/34` against `livewire/livewire v4.4.10`.
+  - Updated `alpinejs-security` for `v3.17.5` CSP evaluator DOM access, sandboxed iframe, `CspParser` reserved-word, and Unicode escape hardenings.
+- Self-tests total **169 checks** across all 6 scripts (`27 + 27 + 26 + 6 + 53 + 30`).
+
+---
+
 ## 1.3.1 — 2026-08-27
 
 ### Fixed — `scan.php` reported a clean bill of health for trees it never read

@@ -14,9 +14,13 @@
 </script>
 ```
 
-Livewire runs these after the page loads but **before** the component renders, so
-you never need `document.addEventListener('DOMContentLoaded', …)`. Lazily and
-conditionally loaded components still get their scripts executed.
+Livewire preloads component `<script>` modules early and suspends component tree
+initialization via `Alpine.deferInit()` until the script finishes executing
+(v4.4+). `[x-cloak]` stays active until ready, so you never need
+`document.addEventListener('DOMContentLoaded', …)`. Inside the script, `$wire`
+and `$wire.$el` are available immediately; wait for `init()` or
+`await $wire.$nextTick()` before reading `$refs` or Alpine reactive state.
+Lazily and conditionally loaded components still get their scripts executed.
 
 Inside the script, `$wire` is available, and `this` **is** `$wire`:
 
@@ -93,7 +97,7 @@ $wire.$commit()                    // alias for $refresh()
 $wire.$dispatch('post-created', { postId: 2 })
 $wire.$dispatchTo('dashboard', 'post-created', { postId: 2 })
 $wire.$dispatchSelf('post-created')
-$wire.$on('post-created', (event) => event.detail.postId)
+$wire.$on('post-created', ({ postId }) => postId)  // receives event payload directly (unlike DOM $event.detail)
 $wire.$hook('message.sent', () => {})
 
 $wire.$el                          // root DOM element

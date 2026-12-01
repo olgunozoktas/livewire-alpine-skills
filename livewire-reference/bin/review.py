@@ -57,11 +57,11 @@ RULES = [
 
     ("v3-transition-modifiers", ERROR,
      r"wire:transition\.(opacity|scale|duration|delay|origin)\b",
-     "wire:transition modifiers were removed in v4.",
-     "v4 uses the View Transitions API and takes no modifiers. "
-     "Use #[Transition(type:)] plus CSS, or Alpine's x-transition.",
+     "v3 wire:transition modifiers were removed in v4.",
+     "v4 uses the View Transitions API (only wire:transition.navigate exists in v4.4+). "
+     "Use #[Transition(type:)] plus CSS, wire:transition.navigate, or Alpine's x-transition.",
      '<div wire:transition.opacity>',
-     '<div wire:transition>'),
+     '<main wire:transition.navigate>'),
 
     ("v3-js-action", WARN,
      r"\$wire\.\$js\(\s*['\"]",

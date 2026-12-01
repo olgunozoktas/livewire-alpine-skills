@@ -1,12 +1,12 @@
 # Livewire v4 + Alpine.js — Agent Skills
 
 [![Skills](https://img.shields.io/badge/skills-5-0f172a)](#whats-inside)
-[![Self-tests](https://img.shields.io/badge/self--tests-152%20checks-2ea44f)](#the-skill-ships-tools-not-just-text)
+[![Self-tests](https://img.shields.io/badge/self--tests-169%20checks-2ea44f)](#the-skill-ships-tools-not-just-text)
 [![Recipes](https://img.shields.io/badge/recipes-executed%20%C2%B7%2014%20tests%2C%2054%20assertions-2ea44f)](#the-recipes-are-executed-not-just-written)
-[![Livewire](https://img.shields.io/badge/livewire-v4.4.2-fb70a9)](https://livewire.laravel.com)
-[![Alpine.js](https://img.shields.io/badge/alpine.js-v3-77c1d2)](https://alpinejs.dev)
-[![Entry point](https://img.shields.io/badge/loads%20on%20invoke-514%20lines-64748b)](#whats-inside)
-[![Depth](https://img.shields.io/badge/read%20on%20demand-8,416%20lines-64748b)](#whats-inside)
+[![Livewire](https://img.shields.io/badge/livewire-v4.4.10-fb70a9)](https://livewire.laravel.com)
+[![Alpine.js](https://img.shields.io/badge/alpine.js-v3.17.5-77c1d2)](https://alpinejs.dev)
+[![Entry point](https://img.shields.io/badge/loads%20on%20invoke-520%20lines-64748b)](#whats-inside)
+[![Depth](https://img.shields.io/badge/read%20on%20demand-8,497%20lines-64748b)](#whats-inside)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Five [Agent Skills](https://agentskills.io/what-are-skills) that teach an AI coding
@@ -40,11 +40,11 @@ anything.
 
 | Skill | Loads on invoke | Read on demand | Covers |
 |---|---|---|---|
-| [`livewire-reference`](livewire-reference/) | **514** | 8,416 | All 98 files of the Livewire 4.x documentation, plus v3 differences |
-| [`alpinejs-reference`](alpinejs-reference/) | **250** | 2,646 | All 55 files of the Alpine.js documentation, plus the v2→v3 guide |
-| [`livewire-security`](livewire-security/) | **324** | 418 | What a component publishes, what a browser can change, how to detect a leak |
-| [`livewire-performance`](livewire-performance/) | **178** | 328 | What a request costs, how to measure it, and which fix matches which number |
-| [`alpinejs-security`](alpinejs-security/) | **198** | 295 | Why HTML-escaping a value into `x-data` does not protect it, and what is user-controlled once state reaches the browser |
+| [`livewire-reference`](livewire-reference/) | **520** | 8,497 | Livewire 4.x documentation through v4.4.10, plus v3 differences |
+| [`alpinejs-reference`](alpinejs-reference/) | **252** | 2,803 | Alpine.js documentation through v3.17.5, performance guide, plus the v2→v3 guide |
+| [`livewire-security`](livewire-security/) | **346** | 768 | What a component publishes, what a browser can change, v4.4.10 hardenings, how to detect a leak |
+| [`livewire-performance`](livewire-performance/) | **231** | 489 | Page/request costs, unified Blade optimization, SEO & Core Web Vitals, instant pages, and how to measure |
+| [`alpinejs-security`](alpinejs-security/) | **198** | 299 | Why HTML-escaping a value into `x-data` does not protect it, v3.17.5 CSP hardening, and client trust boundaries |
 
 **Only `SKILL.md` enters context when a skill is invoked.** The `references/`
 files are read on demand through a routing table inside it, and `bin/` is
@@ -97,7 +97,7 @@ works. These are the twelve items the skill corrects before anything else:
 | Volt | The way to get single-file components | **Only the class-based half moved into core** — the functional API is still a separate package |
 | `<script>` in a template | Always needs `@script` | Bare `<script>` in SFC/MFC; `@script` only for class-based |
 | `wire:model.blur` | Controlled network timing | Controls **client-side sync** too — use `.live.blur` for the old behavior |
-| `wire:transition` | Alpine wrapper with modifiers | **View Transitions API**, no modifiers |
+| `wire:transition` | Alpine wrapper with modifiers | **View Transitions API** (v3 modifiers removed; v4.4 adds `wire:transition.navigate`) |
 | Component tags | Unclosed tags rendered | **Must be closed**, or content is read as a slot |
 | `wire:model` on a container | Caught child events | Element only — add `.deep` for the old behavior |
 | Config layout key | `'layout'` | **`'component_layout' => 'layouts::app'`** |
@@ -411,23 +411,20 @@ missed, because both fail at runtime rather than at review:
 Every badge above is a number you can reproduce. There is no CI run behind them.
 
 ```bash
-php     livewire-security/bin/scan.php          --self-test   # 22 checks
-php     livewire-performance/bin/scan-performance.php --self-test # 13 checks
-python3 alpinejs-security/bin/review-security.py    --self-test # 26 checks
-php     livewire-security/bin/check-update.sh   --self-test   #  6 checks
-python3 livewire-reference/bin/review.py        --self-test   # 53 checks
-python3 alpinejs-reference/bin/review.py        --self-test   # 30 checks
-#                                                              152 total
+php     livewire-security/bin/scan.php                --self-test # 27 checks
+php     livewire-performance/bin/scan-performance.php --self-test # 27 checks
+python3 alpinejs-security/bin/review-security.py      --self-test # 26 checks
+bash    livewire-security/bin/check-update.sh         --self-test #  6 checks
+python3 livewire-reference/bin/review.py              --self-test # 53 checks
+python3 alpinejs-reference/bin/review.py              --self-test # 30 checks
+#                                                                 169 total
 
 # Are the security skill's statements still true of the installed Livewire?
-php     livewire-security/bin/verify-facts.php <laravel-app>    # 28 statements
-python3 alpinejs-security/bin/verify-facts.py <path-to-alpine>   # 11 statements
+php     livewire-security/bin/verify-facts.php <laravel-app>      # 34 statements
+python3 alpinejs-security/bin/verify-facts.py <path-to-alpine>    # 11 statements
 
 # The recipe gate. Scaffolds a throwaway Laravel app and runs every recipe.
-bash livewire-reference/bin/verify-recipes.sh                        # 14 tests, 54 assertions
-
-# The update check, which must be able to speak AND stay silent.
-bash livewire-security/bin/check-update.sh --self-test                # 6 checks
+bash livewire-reference/bin/verify-recipes.sh                     # 14 tests, 54 assertions
 ```
 
 The first three need no network and no Laravel install. `verify-facts.php` needs
@@ -453,12 +450,10 @@ says `CLEAN` rather than crying wolf.
 
 Written from the primary sources, not from memory:
 
-- **Livewire** — all 98 files in `docs/` on the `4.x` branch of
-  [`livewire/livewire`](https://github.com/livewire/livewire), commit `81f35ea`.
-  v3 differences read from the `3.x` branch.
-- **Alpine** — all 55 files in `packages/docs/src/en` of
-  [`alpinejs/alpine`](https://github.com/alpinejs/alpine). Version 3.16.3, which
-  is what Livewire 4.x bundles.
+- **Livewire** — `docs/` and `vendor/livewire/livewire` on `livewire/livewire@4.x`
+  verified through **v4.4.10** (v3 differences read from the `3.x` branch).
+- **Alpine** — `packages/docs/src/en` and source of
+  [`alpinejs/alpine`](https://github.com/alpinejs/alpine) verified through **v3.17.5**.
 
 Coverage is verified three ways:
 
@@ -471,7 +466,7 @@ Coverage is verified three ways:
    the documentation excerpts supplied inline. **12/12 supported, 0
    contradicted.**
 
-**Last audit 2026-08-26.**
+**Last audit 2026-12-01.**
 
 A few signatures the documentation omits (`#[Authorize]`, `#[Transition]`,
 `renderIsland()`, `streamIsland()`) were read from the package source and are
@@ -496,10 +491,13 @@ skills exist at all:
 
 There is also a companion package for the other half of the problem these skills
 describe: [**laravel-page-performance**](https://github.com/olgunozoktas/laravel-page-performance)
-measures what every Livewire page actually costs — snapshot bytes, repeated
-queries with the file and line that ran them, per-component render timing — and
-gates only on the counters that are deterministic. `livewire-performance` tells
-an agent which fix matches which number; that package produces the number.
+measures what every Livewire page costs — snapshot bytes, repeated queries with
+the file and line that ran them, per-component render timing, and deterministic
+SEO and Core Web Vitals HTML audits — compiles/memoizes/folds anonymous Blade
+components (`@perf`/`@blaze`/`@unblaze`), provides `@perfSpeculationRules` and
+`AddPerformanceHints`, and runs `perf:audit` in pure PHP (with optional Rust
+acceleration). `livewire-performance` tells an agent which fix matches which
+number; that package produces the number and optimizes the Blade layer.
 
 ## License
 

@@ -110,6 +110,7 @@ Wraps IntersectionObserver.
 | `.threshold.[0-100]` | Custom percentage. `0` = any part, `100` = entire element |
 | `.margin.[value]` | Adjust the viewport boundary (`rootMargin`) |
 | `.parent` | Observe against the parent element instead of the viewport |
+| `.dwell` / `.dwell.[duration]` | Require continuous visibility for the duration (default `250ms`, e.g. `.dwell.1s`); works with `:leave` and `.once`, resets if the element leaves or the tab is hidden (v3.17+) |
 
 ```alpine
 <div x-intersect.once="shown = true">…</div>
@@ -539,6 +540,14 @@ Wraps ResizeObserver. The expression gets `$width` and `$height`.
 
 ```alpine
 <div x-resize.document="width = $width">…</div>
+```
+
+`.viewport` observes `window.visualViewport` (v3.17+), so `$width` and `$height`
+react when mobile on-screen keyboards or browser toolbars resize the visual
+viewport:
+
+```alpine
+<div x-resize.viewport="viewportHeight = $height">…</div>
 ```
 
 ---

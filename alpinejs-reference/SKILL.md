@@ -1,7 +1,7 @@
 ---
 name: alpinejs-reference
-version: 1.3.1
-description: 'Use for all Alpine.js v3 work. Covers x-data, x-show, x-if, x-for, x-model, x-transition, x-bind, x-on, magic properties, stores, custom directives, CSP, official plugins, and Livewire integration. Use it before you create, change, review, or debug Alpine behavior in Blade, Livewire, Rails, Django, Hotwire, or plain HTML. Use livewire-reference as the entry point inside Laravel Livewire projects. Keywords: alpine, alpinejs, x-data, x-init, x-show, x-if, x-for, x-model, x-modelable, x-bind, x-on, x-text, x-html, x-effect, x-ref, x-cloak, x-ignore, x-teleport, x-transition, x-id, $refs, $store, $watch, $dispatch, $nextTick, Alpine.data, Alpine.store, Alpine.bind, Alpine.directive, Alpine.reactive.'
+version: 1.4.0
+description: 'Use for all Alpine.js v3 work (verified through v3.17.5). Covers x-data, x-show, x-if, x-for, x-model, x-transition, x-bind, x-on, magic properties, stores, custom directives, Alpine.deferInit, performance (INP/CLS/Alpine.raw), CSP, official plugins (x-intersect.dwell, x-resize.viewport), and Livewire integration. Use it before you create, change, review, optimize, or debug Alpine behavior in Blade, Livewire, Rails, Django, Hotwire, or plain HTML. Use livewire-reference as the entry point inside Laravel Livewire projects. Keywords: alpine, alpinejs, x-data, x-init, x-show, x-if, x-for, x-model, x-modelable, x-bind, x-on, x-text, x-html, x-effect, x-ref, x-cloak, x-ignore, x-teleport, x-transition, x-id, x-intersect.dwell, x-resize.viewport, $refs, $store, $watch, $dispatch, $nextTick, $id, Alpine.data, Alpine.store, Alpine.bind, Alpine.directive, Alpine.reactive, Alpine.deferInit, Alpine.raw.'
 ---
 
 # Alpine.js v3
@@ -35,7 +35,7 @@ virtual DOM. It is designed to complement server-rendered HTML rather than
 replace it.
 
 Source of truth: `alpinejs.dev` and `packages/docs/src/en` in
-`github.com/alpinejs/alpine`.
+`github.com/alpinejs/alpine` (verified through **v3.17.5**, audited **2026-12-01**).
 
 ---
 
@@ -143,7 +143,8 @@ component, and knows `x-data` may sit on an ancestor.
 | `references/directives.md` | All 18 directives in full — every modifier, every caveat, every input type for `x-model`, the transition helper *and* class APIs, the `x-bind` object syntax |
 | `references/magics-globals.md` | All 9 magics in full, `Alpine.data`/`Alpine.store`/`Alpine.bind`, `init()`/`destroy()`, the lifecycle events, and installing |
 | `references/plugins.md` | All 9 official plugins in full — mask, intersect, persist, collapse, focus, anchor, sort, resize, morph |
-| `references/extending.md` | `Alpine.directive()` and `Alpine.magic()` signatures, `evaluateLater`/`effect`/`cleanup`, custom order, authoring plugins, the reactivity engine, async, the CSP build |
+| `references/extending.md` | `Alpine.directive()` and `Alpine.magic()` signatures, `evaluateLater`/`effect`/`cleanup`, `Alpine.deferInit()`, custom order, authoring plugins, the reactivity engine, async, the CSP build |
+| `references/performance.md` | Keeping Alpine fast for Core Web Vitals (INP, CLS, DOM size): `Alpine.data()`, `Alpine.raw()`, `x-show` vs `x-if`, critical `[x-cloak]`, `.passive`/`.debounce`, `x-intersect` lazy init, `x-ignore`, `scheduler.yield()` |
 | `references/v2-to-v3.md` | The v2 → v3 upgrade guide — every breaking change and both deprecations. Read it when you meet old Alpine code |
 
 ---
@@ -245,6 +246,7 @@ The pairing rules:
   a component: `wire:intersect` over `x-intersect`, `wire:sort` over `x-sort`,
   `@teleport` over `x-teleport`.
 - **`wire:transition` is not `x-transition`.** In Livewire v4 it uses the View
-  Transitions API and takes no modifiers.
+  Transitions API (v4.4 adds `wire:transition.navigate` for navigation swaps; v3
+  opacity/scale/duration modifiers were removed).
 
 For the Livewire half of all this, use the `livewire-reference` skill.
