@@ -26,6 +26,13 @@
 
 ---
 
+**Trap — `this.$el` inside an `Alpine.data()` method is the component root.**
+Alpine injects the magics into the data object one time, with the `x-data`
+element (`injectMagics(data, el)` in `x-data`). It is not the element that ran
+the handler. In a method named by `x-on` (`x-on:click="move"`), read the control
+from the event that Alpine passes: `move(event) { const button =
+event.currentTarget; … }`. Verified 2026-09-28 against the Livewire 4 bundle.
+
 ### $refs
 
 ```alpine
