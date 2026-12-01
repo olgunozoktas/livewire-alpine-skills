@@ -31,7 +31,8 @@ one line when a newer release exists. It stays silent in every other case.
   - Updated `livewire-security` for `v4.4.10` (fixed `.bin` extension + HMAC-signed temporary upload paths, `PersistentMiddleware` `memo.origin` + `memo.route` checks, `with()` blocked alongside `render()`, debug-only locked/TypeError detail, release tokens before checksum, `#[Authorize]` parameter parity + exception hook, `ArrayShapedSynth`, `wire:navigate` CSP nonce check).
   - Expanded `livewire-security/bin/verify-facts.php` from 28 to **34 statements**, verified `34/34` against `livewire/livewire v4.4.10`.
   - Updated `alpinejs-security` for `v3.17.5` CSP evaluator DOM access, sandboxed iframe, `CspParser` reserved-word, and Unicode escape hardenings.
-- Self-tests total **169 checks** across all 6 scripts (`27 + 27 + 26 + 6 + 53 + 30`).
+- Carried the nesting-aware `foreach_keys.py` checker, split `review_rules.py`, and `scan_self_test.php` back into the canonical repository so all scripts stay under 400 lines and match vendored copies byte-for-byte.
+- Self-tests total **184 checks** across all 6 scripts (`27 + 27 + 26 + 6 + 68 + 30`).
 
 ---
 
