@@ -1,7 +1,7 @@
 ---
 name: alpinejs-reference
 version: 1.4.0
-description: 'Use for all Alpine.js v3 work (verified through v3.17.5) before creating, changing, optimizing, or debugging Alpine code in Blade, Livewire, or plain HTML. Covers x-data, x-show, x-if, x-for, x-model, x-bind, x-on, x-transition, magics ($refs, $store, $watch, $dispatch, $nextTick), Alpine.data/store/deferInit/raw, performance (INP, CLS), CSP builds, plugins (x-intersect.dwell, x-resize.viewport), and Livewire integration.'
+description: 'Use BEFORE creating, editing, optimizing, or debugging Alpine.js v3.17.5 code in Blade, Livewire, or HTML. Covers x-data, x-show, x-if, x-for, x-model, x-bind, x-on, x-transition, magics ($refs, $store, $watch, $dispatch, $nextTick), Alpine.data/store/deferInit/raw, performance (INP, CLS), CSP builds, plugins (x-intersect.dwell, x-resize.viewport), and Livewire pairing.'
 ---
 
 # Alpine.js v3

@@ -1,7 +1,7 @@
 ---
 name: livewire-security
 version: 1.4.0
-description: 'Use before shipping a Livewire component on a public route, storing a model on a public property, or running a Livewire security review (verified on v4.4.10). Covers wire:snapshot disclosure, #[Locked], ModelSynth and morphMap leaks, PersistentMiddleware gaps, v4.4 route/origin checks, release tokens, IDOR, Octane static-state leaks, response leak scanning, and canary Livewire::test proofs.'
+description: 'Use BEFORE shipping a public Livewire component, storing a model on a public property, or running a Livewire security review (v4.4.10). Covers wire:snapshot leaks, #[Locked], ModelSynth and morphMap, PersistentMiddleware gaps, v4.4 route/origin checks, release tokens, IDOR, Octane static-state leaks, response leak scanning, and canary Livewire::test proofs.'
 ---
 
 # Livewire security
