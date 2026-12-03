@@ -1,1 +1,4 @@
 .DS_Store
+
+# Session context stays outside this public repository (agent-memory).
+docs/context/
