@@ -1,6 +1,6 @@
 ---
 name: alpinejs-security
-version: 1.4.0
+version: 1.4.1
 description: 'Use BEFORE interpolating server data into x-* attributes, using x-html, calling $persist, or reviewing Blade/HTML templates with Alpine (v3.17.5). Covers value vs attribute-expression injection (new Function), why Blade {{ }} fails in x-data/x-on/x-init, @js() and data-* handoff, HTML sanitisers (DOMPurify), CSP build hardening, javascript: URLs, and client state trust.'
 ---
 
