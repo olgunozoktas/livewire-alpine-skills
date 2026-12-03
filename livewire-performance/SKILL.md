@@ -1,6 +1,6 @@
 ---
 name: livewire-performance
-version: 1.4.0
+version: 1.4.1
 description: 'Use BEFORE profiling or optimizing a slow Livewire page, Blade component loop, SEO defect, or Core Web Vitals (LCP, CLS, INP) issue. Covers laravel-page-performance (perf:pages, perf:requests, perf:audit), anonymous Blade compilation/memo/folding (@perf/@blaze/@unblaze), wire:snapshot size, write-PDO hydration, #[Computed] cache, wire:model.live debounce, wire:poll, Speculation Rules, Early Hints, and Octane.'
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: livewire-reference
-version: 1.4.0
+version: 1.4.1
 description: 'Use BEFORE creating, editing, reviewing, or testing Laravel Livewire v4.4 components or pages. Covers Route::livewire, wire directives (wire:model, wire:navigate, wire:transition.navigate, wire:intersect.dwell, wire:island), PHP attributes (#[Computed], #[Validate], #[Locked], #[On], #[Url], #[Lazy], #[Async]), release tokens, forms, uploads, Volt/SFC, Alpine/$wire, Pest tests, and v2/v3 diffs.'
 ---
 
