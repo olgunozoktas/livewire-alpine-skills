@@ -8,6 +8,15 @@ one line when a newer release exists. It stays silent in every other case.
 
 ---
 
+## 1.4.1 — 2026-12-04
+
+### Changed
+
+- The repository no longer tracks `docs/context/`: those files were working notes, not package documentation.
+  `.gitignore` keeps them out. No skill content changed.
+
+---
+
 ## 1.4.0 — 2026-12-01
 
 ### Updated — Livewire v4.4.10 and Alpine.js v3.17.5
